@@ -2,7 +2,7 @@
 
 **Software Developer · C#/.NET · Java · Python · TypeScript · SQL**
 
-I build backend systems that stay correct when things go wrong: two buyers racing for the last item, a payment webhook delivered twice, a refund in the middle of a month's report. Every project here runs with one `docker compose up`, is tested against real databases in CI, and explains its design decisions.
+I build backend systems that stay correct when things go wrong: two buyers racing for the last item, a payment webhook delivered twice, a timesheet corrected while a payroll is being approved. Every project here runs with one `docker compose up`, is tested against real databases in CI, and explains its design decisions.
 
 Computer Engineering graduate with a Master in Information Technology (Software Development). Open to **remote and international** software developer roles.
 
@@ -17,6 +17,15 @@ Computer Engineering graduate with a Master in Information Technology (Software 
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 
 ## Featured projects
+
+### [Sahod](https://github.com/eksllbrs-xx/sahod-payroll-api): Philippine payroll API
+C# · ASP.NET Core 10 · MySQL · QuestPDF · Docker
+
+- Semi-monthly pay runs with SSS, PhilHealth, Pag-IBIG, BIR withholding tax and 13th-month pay, from dated rate tables
+- Every run approved by a second person; once approved, database triggers refuse any change, even from root
+- A timesheet edit racing an approval either lands first or is refused, never both: proven by race tests
+- PDF payslips, a payroll register and the monthly remittance report
+- **193 tests** (118 unit + 75 integration against real MySQL)
 
 ### [OrderFlow](https://github.com/eksllbrs-xx/orderflow-ecommerce-api): e-commerce orders and payments API
 C# · ASP.NET Core 10 · MySQL · Redis · Docker
