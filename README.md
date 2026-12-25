@@ -22,11 +22,12 @@ Computer Engineering graduate with a Master in Information Technology (Software 
 C# · ASP.NET Core 10 · MySQL · QuestPDF · Docker
 
 - Semi-monthly pay runs with SSS, PhilHealth, Pag-IBIG, BIR withholding tax and 13th-month pay, from dated rate tables
+- Year-end tax adjustment that withholds or refunds the difference, and the year's BIR Form 2316 figures per employee
 - Mid-period joiners and leavers paid for the days they worked, with the month's contributions still adding up
 - Every run approved by a second person; once approved, database triggers refuse any change, even from root
 - A timesheet edit racing an approval either lands first or is refused, never both: proven by race tests
 - PDF payslips, a payroll register and the monthly remittance report
-- **202 tests** (124 unit + 78 integration against real MySQL)
+- **215 tests** (134 unit + 81 integration against real MySQL)
 
 ### [OrderFlow](https://github.com/eksllbrs-xx/orderflow-ecommerce-api): e-commerce orders and payments API
 C# · ASP.NET Core 10 · MySQL · Redis · Docker
