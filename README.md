@@ -2,7 +2,7 @@
 
 **Software Developer · C#/.NET · Java · Python · TypeScript · SQL**
 
-I build backend systems that stay correct when things go wrong: two buyers racing for the last item, a payment webhook delivered twice, a timesheet corrected while a payroll is being approved. Every project here runs with one `docker compose up`, is tested against real databases in CI, and explains its design decisions.
+I build backend systems that stay correct when things go wrong: two buyers racing for the last item, a payment webhook delivered twice, a message broker restarting mid-delivery, a timesheet corrected while a payroll is being approved. Every project here runs with one `docker compose up`, is tested against real databases in CI, and explains its design decisions.
 
 Computer Engineering graduate with a Master in Information Technology (Software Development). Open to **remote and international** software developer roles.
 
@@ -13,10 +13,23 @@ Computer Engineering graduate with a Master in Information Technology (Software 
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?logo=rabbitmq&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?logo=opentelemetry&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 
 ## Featured projects
+
+### [Hatid](https://github.com/eksllbrs-xx/hatid-courier-system): event-driven courier delivery system
+C# · ASP.NET Core 10 · RabbitMQ · PostgreSQL · OpenTelemetry · Docker
+
+- Three services (shipments, dispatch, public tracking) that talk only through RabbitMQ events, each with its own database
+- No lost or doubled events: transactional outbox, idempotent consumers, retries with delay, and a dead-letter table staff can replay
+- Out-of-order events never move a parcel's status backwards; one trace in Jaeger follows a parcel through all three services
+- Two dispatch instances racing over 30 bookings never overfill a courier, with zero retries thanks to per-zone locks
+- **89 tests** against real PostgreSQL, RabbitMQ and an SMTP server, including a broker restart and services going down; CI also runs a demo against the full stack
+
+<a href="https://github.com/eksllbrs-xx/hatid-courier-system"><img src="https://raw.githubusercontent.com/eksllbrs-xx/hatid-courier-system/main/docs/images/jaeger-trace.png" alt="A Jaeger trace of one delivery across the Shipments, Tracking and Dispatch services" width="640"></a>
 
 ### [Sahod](https://github.com/eksllbrs-xx/sahod-payroll-api): Philippine payroll API
 C# · ASP.NET Core 10 · MySQL · QuestPDF · Docker
